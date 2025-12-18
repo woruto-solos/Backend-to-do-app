@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Link to external CSS stylesheet (optional) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <p>Main page here</p>
+   <form action="/add" method="POST">
+    <input type="text" name="name" placeholder="Enter your name">
+    <input type="submit" value="Submit">
+    </form>
+    <h4>My Items</h4>
+    <div>
+        {% for todo in todos %}
+            {% if not todo.complete %}
+                <span>{{ todo.name }}</span>
+                <span>
+                    <a href="/update/{{ todo.id }}">Complete</a>
+                </span>
+                <span>
+                    <a href="/delete/{{ todo.id }}">Delete</a>
+                </span>
+                <br>
+            {% else %}
+                <span><strike>{{ todo.name }}</strike></span>
+                <span>
+                    <a href="/update/{{ todo.id }}">Un-complete</a>
+                </span>
+                <span>
+                    <a href="/delete/{{ todo.id }}">Delete</a>
+                </span>
+                <br>
+            {% endif %}
+        {% endfor %}
+    </div>
+</body>
+</html>
